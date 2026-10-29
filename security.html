@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security policy · Starport</title>
+<meta name="description" content="How to report a vulnerability in the Starport wallet, what is in scope, and what we commit to.">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.policy{max-width:820px;margin:0 auto;padding:48px 20px 80px;line-height:1.65}
+.policy h1{font-size:2rem;margin:0 0 24px}
+.policy h2{font-size:1.15rem;margin:34px 0 10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.policy pre{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.5}
+.policy code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.policy a{color:inherit}
+.policy strong{font-weight:700}
+.policy blockquote{margin:18px 0;padding-left:14px;border-left:2px solid rgba(255,255,255,.25);opacity:.85}
+</style></head><body>
+<main class="policy"><h1>Security policy</h1>
+
+<p>Starport is a self-custody wallet. If you believe you have found a vulnerability, please report it</p>
+<p>privately. Do not open a public issue, and do not test against wallets or funds you do not own.</p>
+
+<h2>Which product this covers</h2>
+
+<pre>
+product        Starport wallet, Chrome extension, Manifest V3
+extension id   behahjnfgnkgdaikkndgkfcjplcffmlh
+supported      the current published version only (see CHANGELOG.md)
+repo           the source in this repository, at the commit matching the published version
+</pre>
+
+<p><strong>Check the extension id before you report.</strong> If you are looking at a build with a different id, it</p>
+<p>is not ours, and a report against it tells us nothing. Lookalike extensions are the most common way</p>
+<p>a wallet's users are harmed, and we would rather hear about one of those than not.</p>
+
+<h2>Reporting</h2>
+
+<p><strong>starportwallet@gmail.com</strong> — subject line <code>SECURITY</code>.</p>
+
+<p>**A <code>security@starportwallet.app</code> address is being set up; until it exists, and until that is</p>
+<p>published as the contact in <code>/.well-known/security.txt</code>, the Gmail address above is the one that</p>
+<p>reaches a human.** We would rather name a working address than an impressive one that bounces.</p>
+
+<p>Include as far as you can:</p>
+
+<pre>
+· the version (chrome://extensions, or Settings → About)
+· what you did, what happened, what you expected
+· the smallest reproduction you can manage — a page, a payload, a transaction
+· whether funds or keys are at risk, and if so, how
+· how you would like to be credited, or that you would prefer not to be
+</pre>
+
+<p>**If a report contains anything sensitive, say so in the first line and do not send the detail</p>
+<p>until we have agreed on a channel.** Never send a recovery phrase, private key or password, even if</p>
+<p>you believe it is already compromised — a compromised secret is evidence, not something to paste</p>
+<p>into an email.</p>
+
+<p>A machine-readable copy of this policy is published at</p>
+<p><strong>https://starportwallet.app/.well-known/security.txt</strong> (RFC 9116). When a PGP key exists it will be</p>
+<p>listed there; until then, ask and we will exchange one before you send anything sensitive.</p>
+
+<h2>What is in scope</h2>
+
+<pre>
+· the extension — vault and key handling, signing, approval rendering
+· the injected provider (content script and in-page provider), origin checks
+· swap verification: balance-delta on Solana, state-diff trace on EVM
+· the plugin sandbox and its message bridge
+· the in-wallet explorer's URL handling and SSRF guard
+· the NFT sandbox and the asset proxy
+· the build pipeline and the published bundle
+· the published download package — a mismatch between it and this source is a finding
+</pre>
+
+<h2>What is out of scope</h2>
+
+<pre>
+· vulnerabilities in chains, RPC providers or aggregators themselves — report those upstream
+· issues requiring an already-compromised operating system or browser
+· issues requiring the user to install another malicious extension alongside this one
+· social engineering, phishing sites mimicking Starport, and physical access
+· findings already published in docs/audit/ — those are known; a bypass of a documented
+  mitigation is very much in scope
+· denial of service against third-party hosts via the wallet's requests
+</pre>
+
+<h2>What we commit to</h2>
+
+<pre>
+acknowledge      within 3 business days. if we miss it, the report is still valid and we
+                 will say plainly why we were slow
+assessment       our view and a rough timeline within 10 business days
+fix or mitigate  a high-severity issue affecting keys or funds: 30 days, or a published
+                 mitigation while the fix is built — never silence
+credit           in the changelog and the fix commit, if you want it
+disclosure       we will agree a date with you. our default is 90 days from the report, or
+                 sooner if a fix ships and users are protected
+</pre>
+
+<p><strong>If we cannot fix something, we will say so on the record and document the residual risk.</strong> We</p>
+<p>would rather publish a limitation than pretend an issue does not exist.</p>
+
+<h2>Good-faith research</h2>
+
+<p>We will not pursue legal action, or report a researcher to any platform, for research that follows</p>
+<p>this policy:</p>
+
+<pre>
+· you report privately first, and do not publish before an agreed date
+· you use your own wallets, test networks or a local chain — not other people's funds
+· you do not access, modify or exfiltrate other users' data
+· you do not degrade the service for other users while testing
+· you give us a reasonable chance to respond before going public
+</pre>
+
+<p><strong>This covers us. It does not bind anyone else</strong> — a chain, an RPC provider or an aggregator has its</p>
+<p>own rules, and stating otherwise would be a promise we cannot keep.</p>
+
+<p>If you are unsure whether something counts as good faith, ask before you test. A question costs</p>
+<p>nothing; an incident is expensive for both of us.</p>
+
+<h2>What we will not do</h2>
+
+<pre>
+· ask you to test against mainnet funds
+· ask for your keys, or for a recovery phrase "to verify"
+· ask you to keep a finding quiet indefinitely
+· treat a documented limitation as a reason to ignore a bypass of it
+</pre>
+
+<h2>No bounty programme</h2>
+
+<p>We do not currently pay for reports. If that changes, it will be stated here and dated. **Not paying</p>
+<p>does not mean not grateful** — a good report gets a fix, credit and a public thank-you.</p>
+</main></body></html>
