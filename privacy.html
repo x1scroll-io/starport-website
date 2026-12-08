@@ -1,58 +1,60 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#060b12">
-  <title>Starport — Privacy Policy</title>
-  <meta name="description" content="Starport privacy policy — how the self-custody wallet handles data.">
-  <link rel="icon" href="assets/starport-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.87970f1f2871.css">
-  <style>
-    .legal { max-width: 760px; margin: 0 auto; padding: 96px 24px 64px; }
-    .legal h1 { font-size: 2.4rem; margin-bottom: 8px; }
-    .legal h2 { font-size: 1.25rem; margin-top: 2.5rem; }
-    .legal p, .legal li { color: rgba(255,255,255,.72); line-height: 1.7; }
-    .legal .updated { color: rgba(255,255,255,.5); font-size: .9rem; margin-bottom: 2rem; }
-    .legal a { color: #9ab8ff; }
-  </style>
-</head>
-<body>
-<header class="header"><a class="wordmark" href="/" aria-label="Starport home"><img src="assets/starport-mark.svg" width="34" height="34" alt="">STARPORT</a><nav aria-label="Main navigation"><a href="/#wallet">The wallet</a><a href="/terms">Terms</a></nav></header>
-<main class="legal">
-  <h1>Privacy Policy</h1>
-  <p class="updated">Starport LLC, a Wyoming limited liability company · Effective October 2, 2026</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Starport — Privacy notice</title><link rel="stylesheet" href="orbital.css"></head><body class="legal-page">
+<h1>Starport privacy notice</h1><p class="warn">Starport LLC, a Wyoming limited liability company. Effective October 29, 2026. Available worldwide; users must be 18+ (or age of majority).</p>
 
-  <h2>Who we are</h2>
-  <p>Starport ("we", "us") is operated by Starport LLC, a Wyoming limited liability company, reachable at <a href="mailto:starportwallet@gmail.com">starportwallet@gmail.com</a>. Privacy requests should use the subject line "Privacy request". Product website: <a href="https://starportwallet.app">starportwallet.app</a>. Starport is available worldwide; you must be at least 18 years old (or the age of majority in your jurisdiction).</p>
+<h2>Publisher &amp; contact</h2>
+<p>Starport is published by Starport LLC. Product website: <a href="https://starportwallet.app" target="_blank" rel="noopener noreferrer">starportwallet.app</a>.</p>
+<p>For support and business inquiries, email <a href="mailto:starportwallet@gmail.com">starportwallet@gmail.com</a>. For privacy requests, use the same inbox with <a href="mailto:starportwallet@gmail.com?subject=Privacy%20request">Privacy request</a> in the subject. Never include a recovery phrase, private key or wallet password.</p>
 
-  <h2>What Starport is</h2>
-  <p>Starport is a self-custodial, cross-chain wallet extension. It lets you sign one transaction per blockchain family and routes the journey through bridge providers (LI.FI, XDEX, Jupiter, Warp, CCTP, ChangeNow, THORChain).</p>
+<h2>Your wallet on this device</h2>
+<p>Starport stores encrypted recovery material in your browser profile and uses decrypted signing material during an unlocked session to sign locally. Local data also includes account labels, addresses, preferences, approved site connections, transaction references, and transfer-recovery records. Optional API keys and custom RPC URLs are stored in browser storage separately from the encrypted wallet vault.</p>
+<p>Starport LLC does not run a server that collects or stores this wallet data. Your recovery material never leaves your device; signing is performed locally and only your signed transactions are broadcast to the networks you use.</p>
 
-  <h2>What we do NOT collect</h2>
-  <p><strong>Your seed phrase, private keys, or passphrase.</strong> These are generated and stored locally on your device, encrypted. We never see them, and they are never transmitted to us.</p>
-  <p><strong>Your full transaction contents</strong> beyond what's needed to route a swap. Approval details are shown to you in the popup before anything is signed.</p>
+<h2>Network requests and what is disclosed</h2>
+<p>Wallet features contact blockchain RPC providers, indexers, price services, token-metadata services, NFT gateways, and swap or bridge providers. Depending on the feature, these requests include public wallet addresses, token identifiers, quote amounts, destination addresses, transaction identifiers, or signed transactions. The receiving provider can see your <strong>IP address</strong> and connection information. Starport LLC does not control these third parties or their logs.</p><p><strong><p><strong>Site detection.</strong> Starport places a small discovery script on HTTPS pages so that decentralised applications can offer it in their wallet list. The script is roughly 2 KB, holds no capabilities, cannot sign or read anything, and refuses every request until you approve that site. Its presence means a page can tell that Starport is installed, the same way it can detect any browser wallet extension. Starport does not use it to collect information about you.</p>
+Named providers include</strong> blockchain RPC and indexer services, Jupiter (Solana swaps and token metadata), Circle CCTP (cross-chain USDC), Ankr and Helius (RPC), ChangeNOW (swap routing and affiliate partner), and the bridges and routers listed in the interface at the time of a transfer. Which provider receives a request depends on the feature you use and the route selected.</p><p><strong>How the swap feature is funded:</strong> Starport charges a flat fee on routed swaps, described in the terms (0.75% per journey, capped at $250), and routes through the best available quote; Starport does not profit from a difference between the quote found and the quote presented. Starport may also receive compensation from affiliate partners such as ChangeNOW in connection with orders submitted through the interface. This compensation relates to order routing and is not derived from selling information about you.</p>
 
-  <h2>What we DO process (and why)</h2>
+<h2>Automatic balance load (on unlock)</h2>
+<p>On a clean unlock, Starport loads balances for <strong>eight product chains</strong> — X1, Solana, Bitcoin, Ethereum, Base, Hyperliquid, BNB, and Sui — contacting one RPC/indexer provider per chain. This fan-out happens automatically so your dashboard shows balances, and it discloses each chain's public address to that chain's provider.</p>
+<p><strong>The X1 network is always active because it is the wallet's own chain</strong> and cannot be disabled in settings. The other seven chains can be turned off in <strong>Settings → Auto-load on open</strong>. Chains outside the default eight are hidden and are not contacted unless you explicitly enable them and then use them.</p>
+
+<h2>NFT-controlled external hosts</h2>
+<p>When you open an NFT or inscription, Starport loads its metadata and media from the hosts that the token's own metadata points to. This includes the NFT indexers (Blockscout instances for Ethereum, Base, Arbitrum, Optimism and Polygon), the <code>ipfs.io</code> and <code>arweave.net</code> gateways, and the UniSat indexer/CDN for Bitcoin inscriptions and runes. Because a token's metadata can point at <em>any</em> host, opening an NFT may contact a third-party host chosen by the token's creator, not by Starport. Starport does not enumerate or vouch for every host reachable through NFT metadata.</p>
+
+<h2>Recipient categories (provider inventory)</h2>
+<p>Services present in this build include, by category:</p>
+<ul>
+<li><strong>Chain RPC and indexer providers</strong> — the per-chain RPC endpoints (inventory inlined; no external file):
   <ul>
-    <li><strong>Wallet addresses and transaction hashes</strong> — to route swaps through the bridge providers and to display your activity.</li>
-    <li><strong>Device/extension metadata</strong> (version, network) — to keep the extension working and diagnose faults.</li>
-    <li><strong>Bridge-provider data</strong> — a quote/swap is sent to the provider (e.g. ChangeNow, LI.FI) to execute the route you approved. Each provider has its own privacy policy.</li>
+  <li>X1 — <code>rpc.mainnet.x1.xyz</code></li>
+  <li>Solana — <code>api.mainnet.solana.com</code> (fallback: <code>solana-rpc.publicnode.com</code>)</li>
+  <li>Bitcoin — <code>mempool.space</code></li>
+  <li>Ethereum — <code>ethereum-rpc.publicnode.com</code> (fallbacks: <code>xrpc.cl/eth</code>, <code>public.1rpc.io/eth</code>, <code>rpc.mevblocker.io</code>)</li>
+  <li>Base — <code>mainnet.base.org</code> (fallbacks: <code>public.1rpc.io/base</code>, <code>base.meowrpc.com</code>, <code>base-rpc.publicnode.com</code>)</li>
+  <li>Hyperliquid — <code>rpc.hyperliquid.xyz</code></li>
+  <li>BNB — <code>bsc-dataseed1.bnbchain.org</code> (fallbacks: <code>bsc-dataseed2.bnbchain.org</code>, <code>bsc-rpc.publicnode.com</code>, <code>bsc-dataseed1.defibit.io</code>, <code>bsc-dataseed3.bnbchain.org</code>)</li>
+  <li>Sui — <code>graphql.mainnet.sui.io</code> (GraphQL; Sui retired public JSON-RPC in 2026)</li>
   </ul>
+  Hidden/disabled chains (Polygon, Arbitrum, Optimism, Avalanche, Monad, Sonic, Sei, Abstract, Unichain, Scroll, Linea, zkSync, Mantle, Blast, World Chain, Berachain, Arc, Codex, Ink, Plume, Injective, Morph, Cronos, XDC, Pharos, Plasma, X Layer, Robinhood Chain, PulseChain, Tron, Aptos, Litecoin, Dogecoin, XRP, Cardano) are not contacted unless you explicitly enable them in Settings; their per-chain RPC hosts are declared in the source build's domain manifest, not fetched at runtime until enabled.
+</li>
+<li><strong>Price services</strong> — CoinGecko (<code>api.coingecko.com</code>) for USD prices and display-currency estimates.</li>
+<li><strong>Token-metadata and security services</strong> — Jupiter (<code>lite-api.jup.ag</code>, <code>token.jup.ag</code>) and GoPlus (<code>api.gopluslabs.io</code>) for token symbols, icons, and security scoring.</li>
+<li><strong>NFT / inscription indexers and gateways</strong> — the Blockscout NFT indexers, <code>ipfs.io</code>, <code>arweave.net</code>, and UniSat (<code>open-api.unisat.io</code>, <code>cdn.unisat.io</code>).</li>
+<li><strong>Swap / bridge / DEX aggregators</strong> — Jupiter (<code>api.jup.ag</code>), LI.FI (<code>li.quest</code>), XDEX (<code>api.xdex.xyz</code>), Rango, ChangeNOW, Raydium, DexScreener, GeckoTerminal, Cetus, Turbos, DeepBook, Liquify, Wanchain, and Circle's CCTP (USDC cross-chain) flow. These are contacted only when you run a swap or bridge.</li>
+</ul>
+<p>Actual providers vary by route and enabled configuration. This inventory is code-derived (see the domain list); no live traffic capture was performed, so it reflects what the code declares, not an observed network log.</p>
 
-  <h2>Third-party providers</h2>
-  <p>Starport integrates third parties. When you use a route, the necessary transaction data goes to that provider to complete your swap. Their handling is governed by their own policies: ChangeNow, LI.FI/Jumper, Jupiter, THORChain, XDEX.</p>
+<h2>Custom RPCs and API keys</h2>
+<p>You can add a custom RPC/network endpoint; that custom endpoint then receives the requests for the network you configure, and its operator can see those requests and your IP address. A service API key (for example an optional UniSat, TronGrid, ChangeNow, or Thorchain credential) is stored in browser storage separately from your wallet vault and is sent only to its respective provider when that feature is used.</p>
 
-  <h2>Data retention</h2>
-  <p>Starport is non-custodial and does not operate a wallet server. We do not retain your seed phrase, private keys, or passphrase under any circumstances, and we keep no server-side logs of private-key material or seed phrases. Transaction data is processed transiently to complete and display a route. Where a bridge provider completes a route, that provider's own retention policy applies to the data it receives.</p>
+<h2>Connected applications</h2>
+<p>Websites request wallet access and signatures through the extension. Review the requesting site and the information shown before approving. You can disconnect sites in Settings. Disconnecting a site does not remove blockchain transactions or revoke token allowances already granted on-chain.</p>
 
-  <h2>Security</h2>
-  <p>Your keys are encrypted at rest on your device. We recommend using a strong password and keeping your recovery phrase offline.</p>
+<h2>Public blockchain records</h2>
+<p>Broadcast transactions and resulting blockchain records are generally public and cannot be deleted by Starport LLC. Sending funds, interacting with contracts, or bridging can connect your public addresses and activity across networks. Self-custody does not mean anonymity.</p>
 
-  <h2>Your rights &amp; contact</h2>
-  <p>Depending on your jurisdiction you may have rights to access, correct, or delete personal data we hold. To exercise any data rights or ask questions, contact <a href="mailto:starportwallet@gmail.com">starportwallet@gmail.com</a> (subject: "Privacy request").</p>
+<h2>Retention and removal</h2>
+<p>Local wallet and recovery records remain in your browser profile until you remove them. Back up your recovery material and review unfinished transfers before removing the extension through your browser. Uninstallation does not move assets, delete public records, or request deletion from independent providers. Requests sent to third parties are subject to those providers' retention practices; Starport LLC does not control or delete those providers' logs.</p>
 
-  <h2>Changes</h2>
-  <p>We will post changes to this policy here and update the "Effective" date.</p>
-</main>
-</body>
-</html>
+<h2>Your rights and how to exercise them</h2>
+<p>Depending on your jurisdiction you may have rights to access, correct, or delete personal data, or to object to or restrict certain processing. Because the wallet data lives on your device and not on Starport's servers, most of these rights are exercised locally by you (for example, by deleting the extension). For anything else, email <a href="mailto:starportwallet@gmail.com?subject=Privacy%20request">starportwallet@gmail.com</a> with <strong>Privacy request</strong> in the subject, describing your request and your jurisdiction. We will respond within a reasonable time and, where the law requires, within the statutory period.</p>
+</body></html>
