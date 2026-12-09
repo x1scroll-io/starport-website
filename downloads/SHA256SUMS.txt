@@ -1,2 +1,2 @@
-e5721b6ef54fd9885d84aea21367908b28ef23a7e9e14bf456851171f5bfcb07  starport-extension-unpacked-0.1.0.65.zip
+6b31e9e456647770bbb1c4a791f2d7dc4be2d7c19ba182e6698d2766b3d6e597  starport-extension-0.1.0.67.zip
 de67a7fddff3c859f8433d4a181479b4a41d10828e604769ea15374b92f6b2bf  starport-android-0.6.7.apk
