@@ -1,2 +1,2 @@
 de67a7fddff3c859f8433d4a181479b4a41d10828e604769ea15374b92f6b2bf  starport-android-0.6.7.apk
-5a190f9a84fb48e57b2e272718e760f6f92d024df4146d006681a7bc6c43aa72  starport-extension-0.1.0.70.zip
+cbe575457d6fa583a13b8f7460bf7330e4d2a2a2d1bb9f6ba7b3bd8971c6c2d9  starport-extension-0.1.0.71.zip
