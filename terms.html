@@ -17,7 +17,7 @@
   </style>
 </head>
 <body>
-<header class="header"><a class="wordmark" href="/" aria-label="Starport home"><img src="assets/starport-mark.svg" width="34" height="34" alt="">STARPORT</a><nav aria-label="Main navigation"><a href="/#wallet">The wallet</a><a href="/privacy">Privacy</a></nav></header>
+<header class="header"><a class="wordmark" href="/" aria-label="Starport home"><img src="assets/starport-mark.svg" width="34" height="34" alt="">STARPORT</a><nav aria-label="Main navigation"><a href="/#wallet">The wallet</a><a href="/muse">For AI</a><a href="/privacy">Privacy</a></nav></header>
 <main class="legal">
   <h1>Terms of Service</h1>
   <p class="updated">Starport LLC, a Wyoming limited liability company · Effective October 2, 2026</p>
@@ -70,6 +70,9 @@
 
   <h2>12. Contact</h2>
   <p>Starport LLC — <a href="mailto:starportwallet@gmail.com">starportwallet@gmail.com</a></p>
+
+  <h2>13. Starport MCP (AI connector)</h2>
+  <p>The Starport MCP connector (served at <code>mcp.starportwallet.app</code>) is a read-only endpoint that lets AI assistants read public on-chain data for a wallet address. It <strong>never collects keys</strong> and has no signing capability. Wallet addresses are processed only to answer the request in flight and are <strong>never stored</strong> — they are not logged, not persisted, and not used as rate-limit keys. Requests are rate-limited per IP address. Use of the connector is governed by these Terms; the connector provides data only and can never move funds.</p>
 </main>
 </body>
 </html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060b12">
+  <title>Starport MCP — For AI agents</title>
+  <meta name="description" content="Starport MCP — a read-only connector that lets AI agents read X1 and Solana wallet data. No keys, no signing, no storage.">
+  <link rel="icon" href="assets/starport-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.87970f1f2871.css">
+  <style>
+    .muse { max-width: 760px; margin: 0 auto; padding: 96px 24px 80px; }
+    .muse h1 { font-size: 2.4rem; margin-bottom: 8px; }
+    .muse h2 { font-size: 1.3rem; margin-top: 3rem; }
+    .muse p, .muse li { color: rgba(255,255,255,.74); line-height: 1.7; }
+    .muse .lede { color: rgba(255,255,255,.9); font-size: 1.1rem; }
+    .muse .updated { color: rgba(255,255,255,.5); font-size: .9rem; margin-bottom: 2rem; }
+    .muse a { color: #9ab8ff; }
+    .muse .endpoint { display: inline-block; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); padding: 8px 12px; border-radius: 8px; color: #cfe0ff; font-size: .95rem; word-break: break-all; }
+    .muse .tool { margin-bottom: 1.4rem; }
+    .muse .tool h3 { font-size: 1.02rem; margin: 0 0 4px; color: #fff; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    .muse .tool p { margin: 0; }
+    .muse .pill { display: inline-block; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: #7fd6a8; border: 1px solid rgba(127,214,168,.4); padding: 2px 8px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+    .muse .prompt { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; font-style: italic; color: rgba(255,255,255,.82); }
+    .muse code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 5px; font-size: .9em; }
+    .muse ol.steps li { margin-bottom: .8rem; }
+    .muse .notice { background: rgba(154,184,255,.08); border: 1px solid rgba(154,184,255,.25); border-radius: 10px; padding: 14px 16px; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+<header class="header"><a class="wordmark" href="/" aria-label="Starport home"><img src="assets/starport-mark.svg" width="34" height="34" alt="">STARPORT</a><nav aria-label="Main navigation"><a href="/#wallet">The wallet</a><a href="/privacy">Privacy</a></nav></header>
+<main class="muse">
+  <h1>Starport MCP <span class="pill">read-only</span></h1>
+  <p class="updated">Model Context Protocol connector for AI agents · v0.1.0</p>
+
+  <p class="lede">Starport MCP lets an AI assistant read public, on-chain data for a Starport wallet address — balances, tokens, activity, and network health on <strong>X1</strong> and <strong>Solana</strong> — plus answer "where do I get Starport?".</p>
+
+  <p>It is <strong>read-only</strong>. There are no keys, seeds, or signing code anywhere in the connector. It can never move funds, and signing happens only inside the Starport app on your own device.</p>
+
+  <h2>Endpoint</h2>
+  <p><span class="endpoint">https://mcp.starportwallet.app/mcp</span></p>
+  <p>Transport: Streamable HTTP (stateless). Add the URL above to any MCP-compatible client (Claude, Cursor, a custom connector, etc.) as a remote/HTTP MCP server.</p>
+
+  <h2>Tools</h2>
+  <div class="tool"><h3>starport_portfolio</h3><p>Native + SPL / Token-2022 balances for one or more addresses (X1 or Solana), with USD values where a price source exists.</p></div>
+  <div class="tool"><h3>starport_token_info</h3><p>On-chain facts about a token mint: decimals, supply, mint/freeze authority, and embedded metadata.</p></div>
+  <div class="tool"><h3>starport_recent_activity</h3><p>Recent transactions for an address, with status, time, and explorer links (explorer.x1.xyz / solscan.io).</p></div>
+  <div class="tool"><h3>starport_network_status</h3><p>Live chain health: node version, current slot, epoch progress, and transactions per second.</p></div>
+  <div class="tool"><h3>starport_get_starport</h3><p>Where to download Starport (Android, iOS TestFlight, Chrome) and how to use it.</p></div>
+
+  <h2>Example prompts</h2>
+  <div class="prompt">"What's in my Starport wallet? Address: <code>&lt;X1 address&gt;</code>"</div>
+  <div class="prompt">"Show me the balance of <code>&lt;Solana address&gt;</code>, including any tokens, with USD value."</div>
+  <div class="prompt">"What are the decimals, supply, and mint authority for token <code>&lt;mint&gt;</code>?"</div>
+  <div class="prompt">"What are the most recent transactions for <code>&lt;address&gt;</code> on X1?"</div>
+  <div class="prompt">"Is the X1 network healthy right now? What's the TPS and current epoch?"</div>
+  <div class="prompt">"Where can I download Starport, and does it support iOS?"</div>
+
+  <h2>Add it as a custom connector</h2>
+  <ol class="steps">
+    <li>Open your MCP client's connector/server settings (e.g. <em>Settings → Connectors → Add custom</em>).</li>
+    <li>Choose <strong>HTTP</strong> (or "Streamable HTTP") as the transport type.</li>
+    <li>Paste <code>https://mcp.starportwallet.app/mcp</code> as the endpoint URL.</li>
+    <li>Save. The client will run <code>initialize</code> and <code>tools/list</code> automatically — the five tools above should appear.</li>
+  </ol>
+
+  <div class="notice"><strong>Privacy &amp; security.</strong> The connector never collects keys. Wallet addresses are used only to answer the request in flight and are <strong>never stored</strong> — they are not logged, not persisted, and not used as rate-limit keys. Requests are rate-limited per IP. See the <a href="/privacy">privacy notice</a> and <a href="/terms">terms</a>.</div>
+
+  <p style="margin-top:2rem;"><a href="/">← Back to Starport</a></p>
+</main>
+</body>
+</html>
