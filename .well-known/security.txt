@@ -1,5 +1,5 @@
 # Starport security policy — RFC 9116
-Contact: mailto:starportwallet@gmail.com
+Contact: mailto:support@starportwallet.app
 Expires: 2027-04-27T16:53:19.000Z
 Preferred-Languages: en
 Canonical: https://starportwallet.app/.well-known/security.txt

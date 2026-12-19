@@ -12,13 +12,13 @@ No installation or build step. Run `node preview.cjs`, then open http://127.0.0.
 - Product-led responsive layout with interactive Assets / Swap / Activity concepts. All balances, quotes, and progress are explicitly sample data. No wallet connection or signing code.
 - Real navigation, working email contact, keyboard-operable tabs, dialogs and FAQ disclosures.
 - Removed placeholder Chrome Store download and legal links, unsupported universal-chain claims, and unverified 25-word recovery assertion.
-- Beta contact uses starportwallet@gmail.com; no form, backend, analytics, external fonts, or tracking scripts.
+- Beta contact uses support@starportwallet.app; no form, backend, analytics, external fonts, or tracking scripts.
 - Removed the old `.app` to `.com` redirect because the owner's stated product domain is `.app`. No new domain redirects are assumed; configure aliases in Vercel after confirming DNS. `.xyz` remains the business/support domain.
 - Removed one-year immutable caching for unversioned CSS/JS to avoid stale files after updates.
 
 ## Release facts to confirm before publication
 
-The Chrome Web Store listing is not supplied. The CTA downloads the existing 0.1.0.20 release candidate packaged for experienced beta testers. Replace or supplement it with the verified store URL when ready. Mobile is described as planned. Do not claim audited, universally supported, or production-ready status based on this website. The Website privacy notice describes this static site only, not the wallet's legal terms. Final wallet privacy/terms URLs still need to be provided before distributing a public release through this page.
+The Chrome Web Store listing is not supplied. The CTA downloads the existing 0.1.0.20 release candidate packaged for experienced beta testers. Replace or supplement it with the verified store URL when ready. Mobile is described as coming soon. Do not claim audited, universally supported, or production-ready status based on this website. The Website privacy notice describes this static site only, not the wallet's legal terms. Final wallet privacy/terms URLs still need to be provided before distributing a public release through this page.
 
 ## Files
 
@@ -43,4 +43,4 @@ Before a broad mobile launch, consider creating smaller encodes/CDN variants of 
 
 ## X1 developer beta distribution
 
-Downloads now include STARPORT_BETA_0.1.0.20.zip, START_HERE.txt, and SHA256SUMS.txt. Every extension file matches the existing 0.1.0.20 compiled archive byte for byte. The package adds installation and feedback instructions outside the extension directory; no wallet code changed. Chrome listing is labeled planned, not approved. Feedback mailto drafts include requested bug details and likes/dislikes/additions. No email was sent.
+Downloads now include STARPORT_BETA_0.1.0.20.zip, START_HERE.txt, and SHA256SUMS.txt. Every extension file matches the existing 0.1.0.20 compiled archive byte for byte. The package adds installation and feedback instructions outside the extension directory; no wallet code changed. Chrome listing is now published on the Chrome Web Store. Feedback mailto drafts include requested bug details and likes/dislikes/additions. No email was sent.
