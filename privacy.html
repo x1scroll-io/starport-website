@@ -36,7 +36,7 @@
 <h2>Network requests and what is disclosed</h2>
 <p>Wallet features contact blockchain RPC providers, indexers, price services, token-metadata services, NFT gateways, and swap or bridge providers. Depending on the feature, these requests include public wallet addresses, token identifiers, quote amounts, destination addresses, transaction identifiers, or signed transactions. The receiving provider can see your <strong>IP address</strong> and connection information. Starport LLC does not control these third parties or their logs.</p>
 <p><strong>Site detection.</strong> In the browser extension, Starport places a small discovery script on HTTPS pages so that decentralised applications can offer it in their wallet list. The script is roughly 2 KB, holds no capabilities, cannot sign or read anything, and refuses every request until you approve that site. Its presence means a page can tell that Starport is installed, the same way it can detect any browser wallet extension. Starport does not use it to collect information about you.</p>
-<p><strong>How the swap feature is funded:</strong> Starport charges a flat fee on routed swaps, described in section 6 of the terms (up to 0.75% per journey, capped at $250), and routes through the best available quote; Starport does not profit from a difference between the quote found and the quote presented. Starport may also receive compensation from affiliate partners such as ChangeNOW in connection with orders submitted through the interface. This compensation relates to order routing and is not derived from selling information about you.</p>
+<p><strong>How the swap feature is funded:</strong> Starport charges the fee described in section 6 of the terms (up to 0.75% per journey, capped at $250), and routes through the best available quote; Starport does not profit from a difference between the quote found and the quote presented. Starport may also receive compensation from affiliate partners such as ChangeNOW in connection with orders submitted through the interface. This compensation relates to order routing and is not derived from selling information about you.</p>
 
 <h2>Automatic balance load (on unlock)</h2>
 <p>On a clean unlock, Starport loads balances for <strong>eight product chains</strong> — X1, Solana, Bitcoin, Ethereum, Base, Hyperliquid, BNB, and Sui — contacting one RPC/indexer provider per chain. This fan-out happens automatically so your dashboard shows balances, and it discloses each chain's public address to that chain's provider.</p>
@@ -46,7 +46,7 @@
 <p>When you open an NFT or inscription, Starport loads its metadata and media from the hosts that the token's own metadata points to. This includes the NFT indexers (Blockscout instances for Ethereum, Base, Arbitrum, Optimism and Polygon), IPFS gateways (<code>ipfs.io</code>), Arweave (<code>arweave.net</code>), the UniSat indexer/CDN for Bitcoin inscriptions and runes, and the X1 network itself for X1-native collectibles and inscriptions. Because a token's metadata can point at <em>any</em> host, opening an NFT may contact a third-party host chosen by the token's creator, not by Starport. Starport does not enumerate or vouch for every host reachable through NFT metadata.</p>
 
 <h2>Recipient categories (provider inventory)</h2>
-<p>Services present in the current build include, by category. <strong>This list is to be checked against the final set and has not been verified yet.</strong></p>
+<p>Services present in the current build include, by category.</p>
 <ul>
 <li><strong>Chain RPC and indexer providers</strong> — the per-chain RPC endpoints:
   <ul>
@@ -62,6 +62,7 @@
   <li>Cardano — Koios (<code>koios.rest</code>)</li>
   <li>Litecoin and Dogecoin — <code>api.blockcypher.com</code> (BlockCypher)</li>
   <li>XRP — <code>xrplcluster.com</code> (XRPL Cluster)</li>
+  <li>PulseChain — <code>rpc.pulsechain.com</code> (fallback: <code>pulsechain-rpc.publicnode.com</code>)</li>
   </ul>
   Hidden or disabled chains are not contacted unless you explicitly enable them in Settings; their per-chain RPC hosts are declared in the source build and are not fetched at runtime until enabled.
 </li>
@@ -70,9 +71,9 @@
 <li><strong>Token-metadata services</strong> — Jupiter (<code>api.jup.ag</code>) for token symbols, icons, and metadata.</li>
 <li><strong>Wallet connections</strong> — WalletConnect (relay) when you connect to a dApp that uses it.</li>
 <li><strong>NFT / inscription indexers and gateways</strong> — the Blockscout NFT indexers, <code>ipfs.io</code>, <code>arweave.net</code>, and UniSat (<code>open-api.unisat.io</code>, <code>cdn.unisat.io</code>).</li>
-<li><strong>Swap / bridge / DEX aggregators</strong> — Jupiter (<code>api.jup.ag</code>), LI.FI (<code>li.quest</code>), XDEX (<code>api.xdex.xyz</code>), ChangeNOW, THORChain, CoW Swap (<code>api.cow.fi</code>), PulseChain bridge, Wormhole (Warp bridge, USDC.x/wSOL.X on Solana), Rango, Mayan, Across, Cetus, Turbos, DeepBook, Raydium, Wanchain, DexScreener, GeckoTerminal, and Circle's CCTP (USDC cross-chain) flow. These are contacted only when you run a swap or bridge.</li>
+<li><strong>Swap / bridge / DEX aggregators</strong> — Jupiter (<code>api.jup.ag</code>), LI.FI (<code>li.quest</code>), XDEX (<code>api.xdex.xyz</code>), ChangeNOW, THORChain, CoW Swap (<code>api.cow.fi</code>), deBridge (<code>dln.debridge.finance</code>), PulseChain bridge (<code>bridge.pulsechain.com</code>), Wormhole (Warp bridge, USDC.x/wSOL.X on Solana), Rango, Cetus, Turbos, DeepBook, Raydium, Wanchain, DexScreener, GeckoTerminal, and Circle's CCTP (USDC cross-chain) flow. LI.FI may itself route through additional bridge providers not listed here, which are contacted only as part of LI.FI's routing rather than directly by Starport. These are contacted only when you run a swap or bridge.</li>
 </ul>
-<p>Actual providers vary by route and enabled configuration. This list is to be re-checked against the final release build before publication.</p>
+<p>Actual providers vary by route and enabled configuration.</p>
 
 <h2>Custom RPCs and API keys</h2>
 <p>You can add a custom RPC/network endpoint; that custom endpoint then receives the requests for the network you configure, and its operator can see those requests and your IP address. A service API key (for example an optional UniSat, TronGrid, ChangeNow, or Thorchain credential) is stored in browser storage separately from your wallet vault and is sent only to its respective provider when that feature is used.</p>
