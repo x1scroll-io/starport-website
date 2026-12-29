@@ -2,6 +2,6 @@
 Contact: mailto:support@starportwallet.app
 Expires: 2027-04-27T16:53:19.000Z
 Preferred-Languages: en
-Canonical: https://starportwallet.app/.well-known/security.txt
-Policy: https://starportwallet.app/security
-Acknowledgments: https://starportwallet.app/security
+Canonical: https://www.starportwallet.app/.well-known/security.txt
+Policy: https://www.starportwallet.app/security
+Acknowledgments: https://www.starportwallet.app/security

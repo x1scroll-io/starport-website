@@ -53,36 +53,13 @@
   ],
   "redirects": [
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "starportwallet.app"
-        }
-      ],
-      "destination": "https://starportwallet.com/$1",
+      "source": "/downloads",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "starportwallet.net"
-        }
-      ],
-      "destination": "https://starportwallet.com/$1",
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "starportwallet.xyz"
-        }
-      ],
-      "destination": "https://starportwallet.com/$1",
+      "source": "/downloads/:path*",
+      "destination": "/",
       "permanent": true
     }
   ]
